@@ -30,7 +30,7 @@ https://www.youtube.com/watch?v=qcq8EpkQuYU
 
 Two parts:
 
-- **Apify:** there's no per-result fee right now. You only pay the platform usage of the run. In my tests, 200 reviews used about $0.006 of Apify credit, so the free $5 monthly plan covers a lot of runs.
+- **Apify:** pay per event: US$0.00005 per Actor start (one event per GB of memory, minimum one), US$0.0005 per review analyzed and US$0.02 per product insight (the summary with pros, cons, themes and feature requests). For example, 200 reviews of 1 product cost about US$0.12 on Apify.
 - **Your AI provider:** you pay them directly at their price, because the key is yours. Gemini's free tier covers small runs. The default models (`gemini-3.1-flash-lite` or `gpt-4.1-mini`) are the cheap, fast ones.
 
 ## How to use it
@@ -62,11 +62,14 @@ Two parts:
 
 It reads the common review fields automatically (`text`, `rating`, `productName`/`product`), so it works with datasets from my scrapers (Walmart, TrustRadius, Mercado Libre) and from other review scrapers in the Store, like Trustpilot, G2, Capterra, Amazon and Google Maps. Set **Group insights by** to `none` for one summary across everything.
 
+**Mercado Libre reviews?** Scrape them first with [Mercado Libre Reviews & Questions Scraper](https://apify.com/ener90/mercadolibre-reviews-questions) (Chile, Argentina, Mexico, Colombia, Peru and Uruguay), then pass its dataset ID in **Apify dataset IDs with reviews**. The `text`, `rating` and product fields are read automatically. You can also send the dataset with a webhook after the scraper run finishes.
+
 ## Use cases
 
 - A one-page "what customers think" report per product or competitor.
 - Finding the top 5 complaints and feature requests across hundreds of reviews.
 - Tagging every review with sentiment and topics for a dashboard.
+- Summarizing Spanish-language reviews from Mercado Libre for LATAM e-commerce sentiment reports.
 
 ## Integrations
 
